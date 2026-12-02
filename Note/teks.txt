@@ -1,0 +1,48 @@
+So here we wanna explain anything that i wanna understand
+
+APA ITU TENSOR?
+tensor adalah wadah angka yang disusun dalam dimensi, yang bisa berupa skalar, 
+vektor atau matriks.
+
+WHAT's INSIDE THE TENSOR?
+3 hal utama nya :
+1. shape (bentuk)
+2. type  (tipenya)
+3. device (lokasinya)
+
+1. shape -> bentuk atau dimensi tensor nya. Number 1 debugging tool
+    setiap angka di shape menyatakan ukuran satu dimensi.
+    jumlah dimensi menyatakan panjang tuple shape nya, kalau cnn
+    dia tidak bekerja dengan satu gambar tapi satu batch(kumpulan gambar)
+misal ada n gambar, tiap gambar rgb, ukuran H x W  maka shape nya :
+.       (N,3,H,W) -> dimensi 0: jumlah gambar (batch) , dimensi 1: channel , dimensi 2: tinggi , dimensi 3: lebar
+
+2. type -> jenis data angka dalam tensor, contoh umumnya float32 deflaut deeplearning
+--         float16 lebih cepat (GPU, mixed precision)
+--         int64 lebel, class, index
+--         uint8 image mentah dari opencv
+Standarnya float32
+
+3. device -> tensor utama device hidup dimana, biasanya di cpu atau cuda 0 atau gpu
+--          aturan keras : tensor + model + lebel harus di device yang sama
+
+------- AUTOGRAD -------
+
+by defaut a tensor is just data to tell pytorch its a learnable parameter, you MUST SET requires_gred = TRUE
+the most imprtant setting
+
+
+----- BUILDING THE GRAPH ------
+'''
+Graph = computational graph = map / jejak dari operasi-operasi yang terjadi. isinya :
+
+node = operasi (add, multiply, conv, relu, dll)
+edge = aliran data (tensor)
+
+Graph itu peta perhitungan, bukan hasil.
+'''
+** goal : compute z = x . y , where y = a+b ** 
+
+-> we need 3 parameter tensor 
+   tensor a = 2.0 , tensor b = 3.0 , tensor x =4.0
+   add a+b = y or Tensor Y = 5.0 
